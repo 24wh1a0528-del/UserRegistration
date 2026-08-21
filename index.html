@@ -1,0 +1,383 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Registration System</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(120deg,#4b9bd3,#16c6c8);
+    padding:30px;
+}
+
+/* Main container */
+.container{
+    width:1000px;
+    margin:auto;
+}
+
+/* Top section */
+.top{
+    display:flex;
+    gap:20px;
+    align-items:flex-start;
+}
+
+/* Cards */
+.card{
+    background:#ffffff;
+    border-radius:20px;
+    padding:28px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.15);
+}
+
+.login-card{
+    width:34%;
+    margin-top:70px;
+}
+
+.register-card{
+    width:66%;
+}
+
+/* Heading */
+h1{
+    color:#24364b;
+    margin-bottom:8px;
+}
+
+h2{
+    color:#24364b;
+    margin-bottom:10px;
+}
+
+p{
+    color:#555;
+    margin-bottom:20px;
+}
+
+/* Inputs */
+.row{
+    display:flex;
+    gap:12px;
+}
+
+.input-box{
+    width:100%;
+    margin-bottom:14px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:10px;
+    outline:none;
+    font-size:15px;
+}
+
+input:focus{
+    border-color:#4595d6;
+}
+
+/* Button */
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#4b95d3;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#287fc4;
+}
+
+/* Gender */
+.gender{
+    margin-bottom:15px;
+    color:#333;
+}
+
+.gender label{
+    margin-right:15px;
+}
+
+/* Table */
+.details{
+    margin-top:30px;
+    background:white;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.15);
+}
+
+.details h2{
+    text-align:center;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+td{
+    border:1px solid #ddd;
+    padding:10px;
+}
+
+td:first-child{
+    font-weight:bold;
+    width:55%;
+}
+
+/* Responsive */
+@media(max-width:1050px){
+    .container{
+        width:100%;
+    }
+}
+
+@media(max-width:700px){
+    .top{
+        flex-direction:column;
+    }
+
+    .login-card,
+    .register-card{
+        width:100%;
+        margin-top:0;
+    }
+
+    .row{
+        flex-direction:column;
+        gap:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="top">
+
+        <!-- LOGIN -->
+        <div class="card login-card">
+
+            <h1>Welcome Back!</h1>
+            <p>Login to your account</p>
+
+            <div class="input-box">
+                <input type="text" id="loginUser" placeholder="👤 Username">
+            </div>
+
+            <div class="input-box">
+                <input type="password" id="loginPass" placeholder="🔒 Password">
+            </div>
+
+            <button onclick="login()">Login</button>
+
+        </div>
+
+
+        <!-- REGISTER -->
+        <div class="card register-card">
+
+            <h1>Create Account</h1>
+
+            <div class="row">
+                <div class="input-box">
+                    <input type="text" id="fname" placeholder="👤 First Name">
+                </div>
+
+                <div class="input-box">
+                    <input type="text" id="lname" placeholder="👤 Last Name">
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="input-box">
+                    <input type="text" id="username" placeholder="👤 Username">
+                </div>
+
+                <div class="input-box">
+                    <input type="tel" id="mobile" placeholder="📞 Mobile Number">
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="input-box">
+                    <input type="password" id="password" placeholder="🔒 Password">
+                </div>
+
+                <div class="input-box">
+                    <input type="password" id="confirm" placeholder="🔒 Confirm Password">
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="input-box">
+                    <input type="date" id="dob">
+                </div>
+
+                <div class="input-box">
+                    <input type="text" id="pincode" placeholder="📍 Pincode">
+                </div>
+            </div>
+
+            <div class="input-box">
+                <input type="text" id="address" placeholder="🏠 Address">
+            </div>
+
+            <div class="gender">
+                <label><input type="radio" name="gender" value="Male"> Male</label>
+                <label><input type="radio" name="gender" value="Female" checked> Female</label>
+                <label><input type="radio" name="gender" value="Other"> Other</label>
+            </div>
+
+            <button onclick="registerUser()">Register</button>
+
+        </div>
+
+    </div>
+
+
+    <!-- REGISTERED DETAILS -->
+
+    <div class="details">
+
+        <h2>Registered Details</h2>
+
+        <table>
+
+            <tr>
+                <td>First Name</td>
+                <td id="outfname"></td>
+            </tr>
+
+            <tr>
+                <td>Last Name</td>
+                <td id="outlname"></td>
+            </tr>
+
+            <tr>
+                <td>Username</td>
+                <td id="outusername"></td>
+            </tr>
+
+            <tr>
+                <td>Mobile Number</td>
+                <td id="outmobile"></td>
+            </tr>
+
+            <tr>
+                <td>Password</td>
+                <td id="outpassword"></td>
+            </tr>
+
+            <tr>
+                <td>Confirm Password</td>
+                <td id="outconfirm"></td>
+            </tr>
+
+            <tr>
+                <td>Date of Birth</td>
+                <td id="outdob"></td>
+            </tr>
+
+            <tr>
+                <td>Pincode</td>
+                <td id="outpincode"></td>
+            </tr>
+
+            <tr>
+                <td>Address</td>
+                <td id="outaddress"></td>
+            </tr>
+
+            <tr>
+                <td>Gender</td>
+                <td id="outgender"></td>
+            </tr>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<script>
+
+let savedUser="";
+let savedPass="";
+
+function registerUser(){
+
+    let fname=document.getElementById("fname").value;
+    let lname=document.getElementById("lname").value;
+    let username=document.getElementById("username").value;
+    let mobile=document.getElementById("mobile").value;
+    let password=document.getElementById("password").value;
+    let confirm=document.getElementById("confirm").value;
+    let dob=document.getElementById("dob").value;
+    let pincode=document.getElementById("pincode").value;
+    let address=document.getElementById("address").value;
+
+    let gender=document.querySelector('input[name="gender"]:checked').value;
+
+    if(password!=confirm){
+        alert("Password and Confirm Password must be same!");
+        return;
+    }
+
+    savedUser=username;
+    savedPass=password;
+
+    document.getElementById("outfname").innerHTML=fname;
+    document.getElementById("outlname").innerHTML=lname;
+    document.getElementById("outusername").innerHTML=username;
+    document.getElementById("outmobile").innerHTML=mobile;
+    document.getElementById("outpassword").innerHTML=password;
+    document.getElementById("outconfirm").innerHTML=confirm;
+    document.getElementById("outdob").innerHTML=dob;
+    document.getElementById("outpincode").innerHTML=pincode;
+    document.getElementById("outaddress").innerHTML=address;
+    document.getElementById("outgender").innerHTML=gender;
+
+    alert("Registration Successful!");
+}
+
+
+function login(){
+
+    let user=document.getElementById("loginUser").value;
+    let pass=document.getElementById("loginPass").value;
+
+    if(user==savedUser && pass==savedPass){
+        alert("Login Successful!");
+    }
+    else{
+        alert("Invalid Username or Password");
+    }
+}
+
+</script>
+
+</body>
+</html>
